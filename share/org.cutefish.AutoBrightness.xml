@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<node>
+  <!--
+    org.cutefish.AutoBrightness: the standalone cute-brightness app's own
+    object, at /org/cutefish/AutoBrightness on the session bus. Same shape
+    as org.cutefish.SettingsUI (settings' switchToPage): one method calls
+    in, state reads back as properties, changes come out as signals.
+    Nothing upstream needs this file to exist; it is documentation for
+    other clients (busctl, a future Display-page row, the shell).
+
+    The app is a top-bar StatusItem only (no window): activate() toggles
+    its popup panel, hide() closes it. The token argument is accepted for
+    compatibility with the single-instance handoff but unused: a popup
+    of a status item needs no xdg-activation token.
+  -->
+  <interface name="org.cutefish.AutoBrightness">
+    <method name="setEnabled">
+      <arg name="enabled" type="b" direction="in"/>
+    </method>
+    <method name="activate">
+      <arg name="token" type="s" direction="in"/>
+    </method>
+    <method name="hide">
+      <arg name="token" type="s" direction="in"/>
+    </method>
+    <property name="enabled" type="b" access="read"/>
+    <property name="available" type="b" access="read"/>
+    <property name="lux" type="d" access="read"/>
+    <property name="yielded" type="b" access="read"/>
+    <signal name="enabledChanged">
+      <arg name="enabled" type="b"/>
+    </signal>
+    <signal name="availableChanged">
+      <arg name="available" type="b"/>
+    </signal>
+    <signal name="luxChanged">
+      <arg name="lux" type="d"/>
+    </signal>
+    <signal name="yieldedChanged">
+      <arg name="yielded" type="b"/>
+    </signal>
+  </interface>
+</node>

@@ -1,0 +1,27 @@
+[Unit]
+Description=Auto Brightness (top-bar item)
+After=graphical-session.target
+Wants=graphical-session.target
+# The sensor and the display list come over D-Bus from services owned by
+# the session itself; nothing here waits on the network or on udev.
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+# The binary only does something with a compositor and a session bus,
+# both of which the graphical session provides. It stays in the
+# foreground for its whole life: the loop is the service.
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/cute-brightness
+# Restart on crash, but not in a tight loop if the compositor is gone.
+Restart=on-failure
+RestartSec=2
+StartLimitBurst=5
+StartLimitIntervalSec=60
+# No privileges are needed: the backlight is written by
+# cutefish-services over logind, the sensor is read over the system bus.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=graphical-session.target
